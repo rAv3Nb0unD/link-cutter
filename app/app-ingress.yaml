@@ -3,13 +3,20 @@ kind: Ingress
 metadata:
   name: link-cutter-ingress
   annotations:
-    nginx.ingress.kubernetes.io/add-base-url: "true"
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
 spec:
   ingressClassName: nginx
   rules:
-    - host: link-cutter.local.dev
+    - host: link-cutter.dev
       http:
         paths:
+          - pathType: ImplementationSpecific
+            path: "/api(/|$)(.*)"
+            backend:
+              service:
+                name: licut-api-clusterip
+                port:
+                  number: 3000
           - pathType: Prefix
             path: "/"
             backend:
