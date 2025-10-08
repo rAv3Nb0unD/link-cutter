@@ -16,4 +16,4 @@ spec:
               service:
                 name: link-cutter-clusterip
                 port:
-                  number: 80
+                  number: {{ .Values.defaultHttpPort }}

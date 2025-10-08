@@ -17,7 +17,7 @@ spec:
           image: antonlarichev/short-app:v1.4
           imagePullPolicy: Always
           ports:
-            - containerPort: 80
+            - containerPort: {{ .Values.defaultHttpPort }}
           resources:
             limits:
               memory: "128Mi"

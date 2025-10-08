@@ -1,0 +1,3 @@
+defaultHttpPort: 80
+defaultApiPort: 3000
+defaultDbPort: 5432
