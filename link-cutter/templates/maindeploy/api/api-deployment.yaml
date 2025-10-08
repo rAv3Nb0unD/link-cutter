@@ -17,7 +17,7 @@ spec:
           image: antonlarichev/short-api:v1.0
           imagePullPolicy: IfNotPresent
           ports:
-            - containerPort: 3000
+            - containerPort: {{ .Values.defaultApiPort }}
           resources:
             limits:
               memory: "500Mi"
@@ -37,7 +37,7 @@ spec:
               command:
                 - curl
                 - --fail
-                - http://localhost:3000/api
+                - http://localhost:{{ .Values.defaultApiPort }}/api
             initialDelaySeconds: 30
             periodSeconds: 5
             failureThreshold: 1
