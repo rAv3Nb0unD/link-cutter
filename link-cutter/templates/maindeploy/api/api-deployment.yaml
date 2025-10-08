@@ -37,7 +37,7 @@ spec:
               command:
                 - curl
                 - --fail
-                - http://localhost:{{ .Values.defaultApiPort }}/api
+                - "http://localhost:{{ .Values.defaultApiPort }}/api"
             initialDelaySeconds: 30
             periodSeconds: 5
             failureThreshold: 1
